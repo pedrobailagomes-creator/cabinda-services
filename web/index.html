@@ -1,0 +1,729 @@
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabinda Services 🇦🇴</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #080C18;
+    --card:      #0F1623;
+    --input:     #1A2235;
+    --gold:      #F59E0B;
+    --red:       #EF4444;
+    --green:     #10B981;
+    --blue:      #3B82F6;
+    --t1:        #F1F5F9;
+    --t2:        #64748B;
+    --border:    #1E2D45;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  /* ── AUTH ── */
+  .auth-wrap { display: flex; min-height: 100vh; }
+  .auth-left {
+    width: 340px; flex-shrink: 0;
+    background: var(--card);
+    display: flex; flex-direction: column;
+    align-items: center; padding: 60px 30px;
+    border-right: 1px solid var(--border);
+  }
+  .auth-left .flag { font-size: 64px; margin-bottom: 12px; }
+  .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); line-height: 1.1; text-align: center; }
+  .brand-sub { color: var(--t2); font-size: 13px; margin-top: 8px; text-align: center; line-height: 1.6; }
+  .auth-left hr { width: 100%; border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .feature { color: var(--t2); font-size: 12px; margin: 4px 0; }
+  .stat-box { background: var(--input); border-radius: 12px; width: 100%; padding: 16px; margin-top: 24px; }
+  .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--t2); }
+  .stat-val2 { color: var(--green); }
+
+  .auth-right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
+  .auth-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 440px; padding: 40px; }
+  .auth-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--t1); margin-bottom: 6px; }
+  .auth-card .sub { color: var(--t2); font-size: 13px; margin-bottom: 28px; }
+
+  /* ── AVATAR UPLOAD ── */
+  .avatar-upload { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+  .avatar-circle {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: var(--input); border: 2px dashed var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; cursor: pointer; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .avatar-circle:hover { border-color: var(--gold); }
+  .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-hint { font-size: 11px; color: var(--t2); margin-top: 6px; }
+
+  /* ── INPUTS ── */
+  input, textarea, select {
+    width: 100%; background: var(--input); border: 1px solid var(--border);
+    color: var(--t1); border-radius: 8px; padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    outline: none; transition: border-color .2s; margin-bottom: 12px;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  input::placeholder, textarea::placeholder { color: var(--t2); }
+  textarea { resize: vertical; min-height: 80px; }
+  select option { background: var(--card); }
+
+  .radio-row { display: flex; gap: 20px; margin-bottom: 16px; }
+  .radio-row label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--t1); cursor: pointer; }
+
+  /* ── BUTTONS ── */
+  .btn { width: 100%; padding: 13px; border-radius: 8px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px; transition: opacity .2s, transform .1s; }
+  .btn:active { transform: scale(.98); }
+  .btn:hover { opacity: .88; }
+  .btn-gold { background: var(--gold); color: #0F1623; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--gold); font-size: 13px; padding: 8px; margin-top: 8px; }
+  .btn-sm { width: auto; padding: 8px 18px; font-size: 12px; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-outline { background: var(--input); color: var(--gold); border: 1px solid var(--border); }
+
+  /* ── DASHBOARD ── */
+  .dash-wrap { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--card); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 0 0 20px;
+  }
+  .sidebar-top { padding: 30px 20px 16px; border-bottom: 1px solid var(--border); }
+  .avatar-sm { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--input); display: flex; align-items: center; justify-content: center; font-size: 24px; overflow: hidden; }
+  .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+  .user-name { font-weight: 600; margin-top: 8px; font-size: 15px; }
+  .user-badge { font-size: 10px; font-weight: 700; letter-spacing: .5px; margin-top: 2px; }
+  .badge-gold { color: var(--gold); }
+  .badge-green { color: var(--green); }
+
+  .nav-items { flex: 1; padding: 12px 10px; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 10px 14px; border-radius: 8px;
+    background: transparent; border: none; color: var(--t1);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    cursor: pointer; text-align: left; transition: background .15s;
+    margin-bottom: 2px;
+  }
+  .nav-btn:hover { background: var(--input); }
+  .nav-btn.active { background: var(--input); color: var(--gold); }
+
+  .online-badge { margin: 0 10px 10px; background: var(--input); border-radius: 10px; padding: 10px 14px; }
+  .online-badge p { font-size: 12px; font-weight: 600; color: var(--blue); }
+  .online-badge span { font-size: 11px; color: var(--t2); }
+
+  .sidebar-bottom { padding: 0 10px; }
+  .btn-logout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 8px; background: transparent; border: none; color: var(--red); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; }
+  .btn-logout:hover { background: #7F1D1D22; }
+
+  /* ── MAIN CONTENT ── */
+  .main { flex: 1; overflow-y: auto; padding: 28px; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .home-header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
+  .home-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); }
+  .home-header p { color: var(--t2); font-size: 13px; margin-top: 4px; }
+  .stats-row { display: flex; gap: 12px; margin-top: 20px; }
+  .stat-card { background: var(--input); border-radius: 12px; padding: 16px 24px; }
+  .stat-card .val { font-family: 'Cormorant Garamond', serif; font-size: 32px; }
+  .stat-card .lbl { font-size: 11px; color: var(--t2); }
+
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--t1); margin-bottom: 14px; }
+
+  /* ── SERVICE CARD ── */
+  .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; }
+  .service-banner { width: 100%; height: 160px; object-fit: cover; background: var(--input); display: flex; align-items: center; justify-content: center; color: var(--t2); font-size: 13px; }
+  .service-banner img { width: 100%; height: 100%; object-fit: cover; }
+  .service-body { padding: 14px 16px; }
+  .service-top { display: flex; align-items: flex-start; gap: 12px; }
+  .service-av { width: 36px; height: 36px; border-radius: 50%; background: var(--input); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .service-av img { width: 100%; height: 100%; object-fit: cover; }
+  .service-info { flex: 1; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; }
+  .service-meta { font-size: 11px; color: var(--t2); margin-top: 2px; }
+  .service-right { text-align: right; }
+  .service-price { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--gold); font-weight: 600; }
+  .service-stars { font-size: 11px; color: var(--gold); margin-top: 2px; }
+  .service-desc { font-size: 12px; color: var(--t2); margin: 10px 0 12px; line-height: 1.6; }
+  .service-footer { display: flex; justify-content: flex-end; }
+
+  /* ── SEARCH ── */
+  .search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+  .search-bar input { margin: 0; }
+  .search-bar .btn { width: 120px; flex-shrink: 0; }
+
+  /* ── PUBLISH ── */
+  .pub-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+  .photos-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .photo-slot {
+    width: 100px; height: 100px; border-radius: 10px;
+    background: var(--input); border: 2px dashed var(--border);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; cursor: pointer; overflow: hidden;
+    font-size: 11px; color: var(--t2); gap: 4px;
+    transition: border-color .2s;
+  }
+  .photo-slot:hover { border-color: var(--gold); }
+  .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 100; display: none; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 360px; }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); margin-bottom: 8px; }
+  .modal .sub { color: var(--t2); font-size: 13px; margin-bottom: 20px; }
+  .slider-wrap { margin: 16px 0; }
+  input[type=range] { -webkit-appearance: none; width: 100%; height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 0; border: none; padding: 0; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); cursor: pointer; }
+  .star-display { color: var(--gold); font-size: 24px; text-align: center; margin: 8px 0; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 30px; right: 30px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; font-size: 13px; z-index: 200; transform: translateY(80px); opacity: 0; transition: all .3s; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.ok { border-color: var(--green); color: var(--green); }
+  .toast.err { border-color: var(--red); color: var(--red); }
+
+  hr.sep { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  @media (max-width: 700px) {
+    .auth-left { display: none; }
+    .sidebar { width: 60px; }
+    .sidebar .nav-btn span, .user-name, .user-badge, .online-badge p, .online-badge span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── AUTH ────────────────────────────── -->
+<div id="authWrap" class="auth-wrap">
+  <div class="auth-left">
+    <div class="flag">🇦🇴</div>
+    <div class="brand-title">CABINDA<br>SERVICES</div>
+    <div class="brand-sub">O marketplace de serviços<br>da sua cidade</div>
+    <hr>
+    <div class="feature">✅ Encontre prestadores</div>
+    <div class="feature">⭐ Avalie serviços</div>
+    <div class="feature">📱 Acesse de qualquer lugar</div>
+    <div class="stat-box" id="authStats">
+      <div class="stat-val" id="statSrv">–</div>
+      <div class="stat-lbl">serviços publicados</div>
+      <hr class="sep">
+      <div class="stat-val stat-val2" id="statPre">–</div>
+      <div class="stat-lbl">prestadores cadastrados</div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <!-- LOGIN -->
+    <div class="auth-card" id="loginCard">
+      <h2>Entrar na conta</h2>
+      <p class="sub">Bem-vindo de volta!</p>
+      <input type="email" id="loginEmail" placeholder="E-mail">
+      <input type="password" id="loginSenha" placeholder="Senha">
+      <button class="btn btn-gold" onclick="fazerLogin()">ENTRAR →</button>
+      <hr class="sep">
+      <p style="color:var(--t2);font-size:12px;text-align:center">Não tem conta?</p>
+      <button class="btn btn-ghost" onclick="mostrarCadastro()">Cadastrar agora →</button>
+    </div>
+    <!-- CADASTRO -->
+    <div class="auth-card" id="cadastroCard" style="display:none">
+      <h2>Criar conta</h2>
+      <p class="sub">Junte-se ao Cabinda Services</p>
+
+      <div class="avatar-upload">
+        <div class="avatar-circle" onclick="document.getElementById('fotoInput').click()" id="avatarCircle">👤</div>
+        <div class="avatar-hint">Clique para adicionar foto</div>
+        <input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="previewAvatar(this)">
+      </div>
+
+      <input type="text" id="cNome" placeholder="Nome completo">
+      <input type="email" id="cEmail" placeholder="E-mail">
+      <input type="tel" id="cTel" placeholder="Telefone (+244 9XX XXX XXX)">
+      <input type="password" id="cSenha" placeholder="Senha">
+      <textarea id="cBio" placeholder="Bio (opcional)" rows="2"></textarea>
+
+      <div class="radio-row">
+        <label><input type="radio" name="tipo" value="cliente" checked> Cliente</label>
+        <label><input type="radio" name="tipo" value="prestador"> Prestador de Serviço</label>
+      </div>
+
+      <button class="btn btn-green" onclick="fazerCadastro()">CRIAR CONTA →</button>
+      <button class="btn btn-ghost" onclick="mostrarLogin()">← Já tenho conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ─────────────────────── -->
+<div id="dashWrap" class="dash-wrap" style="display:none">
+  <div class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar-sm" id="sideAvatar">👤</div>
+      <div class="user-name" id="sideNome">–</div>
+      <div class="user-badge" id="sideBadge">–</div>
+    </div>
+    <div class="nav-items">
+      <button class="nav-btn active" onclick="showPage('home',this)">🏠 <span>Início</span></button>
+      <button class="nav-btn" onclick="showPage('busca',this)">🔍 <span>Buscar Serviços</span></button>
+      <button class="nav-btn prestador-only" id="navPublicar" onclick="showPage('publicar',this)" style="display:none">➕ <span>Publicar Serviço</span></button>
+      <button class="nav-btn prestador-only" id="navMeus" onclick="showPage('meus',this)" style="display:none">📋 <span>Meus Serviços</span></button>
+    </div>
+    <div class="online-badge">
+      <p>🌐 Versão Web</p>
+      <span>Cabinda Services Online</span>
+    </div>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="fazerLogout()">🚪 <span>Sair</span></button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="home-header">
+        <h1 id="homeGreet">Olá! 👋</h1>
+        <p id="homeDate">–</p>
+        <div class="stats-row" id="homeStats"></div>
+      </div>
+      <div class="section-title">✨ Serviços em Destaque</div>
+      <div id="homeCards"></div>
+    </div>
+
+    <!-- BUSCA -->
+    <div class="page" id="page-busca">
+      <div class="section-title">🔍 Buscar Serviços</div>
+      <div class="search-bar">
+        <input type="text" id="buscaInput" placeholder="Ex: eletricista, cozinheira..." style="margin:0">
+        <button class="btn btn-gold btn-sm" onclick="executarBusca()">Buscar</button>
+      </div>
+      <div id="buscaCards"></div>
+    </div>
+
+    <!-- PUBLICAR -->
+    <div class="page" id="page-publicar">
+      <div class="section-title">➕ Publicar Serviço</div>
+      <div class="pub-card">
+        <input type="text" id="pTitulo" placeholder="Título (ex: Canalizador profissional)">
+        <select id="pCat">
+          <option value="">Selecione a categoria</option>
+          <option>Construção</option><option>Elétrica</option><option>Canalização</option>
+          <option>Limpeza</option><option>Cozinha</option><option>Transporte</option>
+          <option>Beleza</option><option>Tecnologia</option><option>Outro</option>
+        </select>
+        <input type="text" id="pPreco" placeholder="Preço em Kz ou 'A combinar'">
+        <textarea id="pDesc" placeholder="Descrição detalhada do serviço"></textarea>
+
+        <p style="font-size:12px;color:var(--t2);margin-bottom:10px">📸 Fotos do serviço (até 3):</p>
+        <div class="photos-row">
+          <div class="photo-slot" id="slot0" onclick="escolherFoto(0)">📷<span>Foto 1</span></div>
+          <div class="photo-slot" id="slot1" onclick="escolherFoto(1)">📷<span>Foto 2</span></div>
+          <div class="photo-slot" id="slot2" onclick="escolherFoto(2)">📷<span>Foto 3</span></div>
+        </div>
+        <input type="file" id="fotoServInput" accept="image/*" style="display:none">
+
+        <button class="btn btn-green" onclick="publicarServico()">PUBLICAR SERVIÇO</button>
+      </div>
+    </div>
+
+    <!-- MEUS SERVIÇOS -->
+    <div class="page" id="page-meus">
+      <div class="section-title">📋 Meus Serviços</div>
+      <div id="meusCards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL AVALIAR ─────────────────── -->
+<div class="modal-overlay" id="avalModal">
+  <div class="modal">
+    <h3>⭐ Avaliar Serviço</h3>
+    <p class="sub">Dê sua nota de 1 a 5</p>
+    <div class="star-display" id="starDisplay">★★★★★</div>
+    <div class="slider-wrap">
+      <input type="range" min="1" max="5" step="1" value="5" id="notaSlider" oninput="atualizarEstrelas(this.value)">
+    </div>
+    <textarea id="comentInput" placeholder="Comentário (opcional)" rows="3"></textarea>
+    <button class="btn btn-gold" onclick="enviarAvaliacao()">ENVIAR AVALIAÇÃO</button>
+    <button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ── TOAST ─────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "";  // mesmo domínio
+let usuario = null;
+let servicoAvaliar = null;
+let fotosB64 = [null, null, null];
+let fotoSlotAtual = 0;
+let fotoPerfilB64 = null;
+
+// ── Utils ───────────────────────────────
+function toast(msg, tipo = "ok") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = `toast ${tipo} show`;
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+function estrelas(nota) {
+  const n = Math.round(nota);
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+function fileToB64(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = e => res(e.target.result.split(",")[1]);
+    r.readAsDataURL(file);
+  });
+}
+
+// ── Auth ────────────────────────────────
+async function carregarStats() {
+  try {
+    const r = await fetch(`${API}/api/stats`);
+    const d = await r.json();
+    document.getElementById("statSrv").textContent = d.servicos;
+    document.getElementById("statPre").textContent = d.prestadores;
+  } catch {}
+}
+
+function mostrarLogin() {
+  document.getElementById("loginCard").style.display = "";
+  document.getElementById("cadastroCard").style.display = "none";
+}
+
+function mostrarCadastro() {
+  document.getElementById("loginCard").style.display = "none";
+  document.getElementById("cadastroCard").style.display = "";
+}
+
+function previewAvatar(input) {
+  const file = input.files[0];
+  if (!file) return;
+  fileToB64(file).then(b64 => {
+    fotoPerfilB64 = b64;
+    const circle = document.getElementById("avatarCircle");
+    circle.innerHTML = `<img src="data:image/jpeg;base64,${b64}">`;
+  });
+}
+
+async function fazerLogin() {
+  const email = document.getElementById("loginEmail").value;
+  const senha = document.getElementById("loginSenha").value;
+  if (!email || !senha) { toast("Preencha todos os campos", "err"); return; }
+  try {
+    const r = await fetch(`${API}/api/login`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({email, senha})
+    });
+    const d = await r.json();
+    if (d.ok) {
+      usuario = d.data;
+      entrarNoDashboard();
+    } else {
+      toast(d.msg, "err");
+    }
+  } catch {
+    toast("Erro de conexão com o servidor", "err");
+  }
+}
+
+async function fazerCadastro() {
+  const nome   = document.getElementById("cNome").value;
+  const email  = document.getElementById("cEmail").value;
+  const tel    = document.getElementById("cTel").value;
+  const senha  = document.getElementById("cSenha").value;
+  const bio    = document.getElementById("cBio").value;
+  const tipo   = document.querySelector('input[name=tipo]:checked').value;
+  if (!nome || !email || !senha) { toast("Preencha os campos obrigatórios", "err"); return; }
+  try {
+    const r = await fetch(`${API}/api/registrar`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({nome, email, telefone: tel, tipo, senha, bio, foto_perfil: fotoPerfilB64})
+    });
+    const d = await r.json();
+    if (d.ok) {
+      toast(d.msg);
+      mostrarLogin();
+    } else {
+      toast(d.msg, "err");
+    }
+  } catch {
+    toast("Erro de conexão com o servidor", "err");
+  }
+}
+
+function entrarNoDashboard() {
+  document.getElementById("authWrap").style.display = "none";
+  document.getElementById("dashWrap").style.display = "flex";
+
+  const nome = usuario.nome.split(" ")[0];
+  document.getElementById("sideNome").textContent = nome;
+  document.getElementById("sideBadge").textContent = usuario.tipo.toUpperCase();
+  document.getElementById("sideBadge").className = `user-badge ${usuario.tipo === "prestador" ? "badge-gold" : "badge-green"}`;
+
+  const av = document.getElementById("sideAvatar");
+  if (usuario.foto_perfil) {
+    av.innerHTML = `<img src="data:image/jpeg;base64,${usuario.foto_perfil}">`;
+  }
+
+  if (usuario.tipo === "prestador") {
+    document.getElementById("navPublicar").style.display = "";
+    document.getElementById("navMeus").style.display = "";
+  }
+
+  carregarHome();
+}
+
+function fazerLogout() {
+  usuario = null;
+  document.getElementById("dashWrap").style.display = "none";
+  document.getElementById("authWrap").style.display = "flex";
+  mostrarLogin();
+  carregarStats();
+}
+
+// ── Pages ───────────────────────────────
+function showPage(id, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(`page-${id}`).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  if (id === "home") carregarHome();
+  else if (id === "busca") executarBusca();
+  else if (id === "meus") carregarMeus();
+}
+
+// ── Home ────────────────────────────────
+async function carregarHome() {
+  const nome = usuario.nome.split(" ")[0];
+  document.getElementById("homeGreet").textContent = `Olá, ${nome}! 👋`;
+  document.getElementById("homeDate").textContent = `Cabinda Services · ${new Date().toLocaleDateString("pt-AO")}`;
+
+  try {
+    const [statsR, srvR] = await Promise.all([
+      fetch(`${API}/api/stats`),
+      fetch(`${API}/api/servicos`)
+    ]);
+    const stats = await statsR.json();
+    const servicos = await srvR.json();
+
+    document.getElementById("homeStats").innerHTML = `
+      <div class="stat-card"><div class="val" style="color:var(--green)">${stats.clientes}</div><div class="lbl">Clientes</div></div>
+      <div class="stat-card"><div class="val" style="color:var(--gold)">${stats.prestadores}</div><div class="lbl">Prestadores</div></div>
+      <div class="stat-card"><div class="val" style="color:var(--blue)">${stats.servicos}</div><div class="lbl">Serviços</div></div>
+    `;
+
+    document.getElementById("homeCards").innerHTML = "";
+    servicos.slice(0, 4).forEach(s => renderCard(s, "homeCards"));
+  } catch {
+    toast("Erro ao carregar dados", "err");
+  }
+}
+
+// ── Busca ────────────────────────────────
+async function executarBusca() {
+  const q = document.getElementById("buscaInput")?.value || "";
+  try {
+    const r = await fetch(`${API}/api/servicos?q=${encodeURIComponent(q)}`);
+    const data = await r.json();
+    document.getElementById("buscaCards").innerHTML = "";
+    if (!data.length) {
+      document.getElementById("buscaCards").innerHTML = `<p style="color:var(--t2);padding:30px 0">Nenhum serviço encontrado.</p>`;
+      return;
+    }
+    data.forEach(s => renderCard(s, "buscaCards"));
+  } catch {
+    toast("Erro ao buscar serviços", "err");
+  }
+}
+
+// ── Render card ──────────────────────────
+function renderCard(s, containerId) {
+  const container = document.getElementById(containerId);
+  const div = document.createElement("div");
+  div.className = "service-card";
+
+  const bannerHtml = s.foto1
+    ? `<div class="service-banner"><img src="data:image/jpeg;base64,${s.foto1}" alt="${s.titulo}"></div>`
+    : `<div class="service-banner" style="height:60px"></div>`;
+
+  const avHtml = s.foto_perfil
+    ? `<div class="service-av"><img src="data:image/jpeg;base64,${s.foto_perfil}"></div>`
+    : `<div class="service-av">👤</div>`;
+
+  const mediaNum = parseFloat(s.media) || 0;
+
+  div.innerHTML = `
+    ${bannerHtml}
+    <div class="service-body">
+      <div class="service-top">
+        ${avHtml}
+        <div class="service-info">
+          <div class="service-title">${s.titulo}</div>
+          <div class="service-meta">👤 ${s.prestador} · 🏷️ ${s.categoria}</div>
+        </div>
+        <div class="service-right">
+          <div class="service-price">Kz ${s.preco}</div>
+          <div class="service-stars">${estrelas(mediaNum)} (${s.total_av})</div>
+        </div>
+      </div>
+      ${s.descricao ? `<div class="service-desc">${s.descricao.substring(0,140)}${s.descricao.length>140?"...":""}</div>` : ""}
+      <div class="service-footer">
+        <button class="btn btn-outline btn-sm" onclick="abrirModal(${s.id})">⭐ Avaliar</button>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+// ── Publicar ─────────────────────────────
+function escolherFoto(idx) {
+  fotoSlotAtual = idx;
+  const input = document.getElementById("fotoServInput");
+  input.onchange = async function() {
+    const file = input.files[0];
+    if (!file) return;
+    const b64 = await fileToB64(file);
+    fotosB64[idx] = b64;
+    const slot = document.getElementById(`slot${idx}`);
+    slot.innerHTML = `<img src="data:image/jpeg;base64,${b64}">`;
+  };
+  input.click();
+}
+
+async function publicarServico() {
+  const titulo = document.getElementById("pTitulo").value;
+  const cat    = document.getElementById("pCat").value;
+  const preco  = document.getElementById("pPreco").value;
+  const desc   = document.getElementById("pDesc").value;
+  if (!titulo || !cat || !preco) { toast("Preencha os campos obrigatórios", "err"); return; }
+  try {
+    const r = await fetch(`${API}/api/servicos`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        prestador_id: usuario.id, titulo, descricao: desc,
+        categoria: cat, preco,
+        foto1: fotosB64[0], foto2: fotosB64[1], foto3: fotosB64[2]
+      })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      toast(d.msg);
+      fotosB64 = [null, null, null];
+      [0,1,2].forEach(i => {
+        document.getElementById(`slot${i}`).innerHTML = `📷<span>Foto ${i+1}</span>`;
+      });
+      document.getElementById("pTitulo").value = "";
+      document.getElementById("pDesc").value = "";
+    } else {
+      toast(d.msg, "err");
+    }
+  } catch {
+    toast("Erro ao publicar serviço", "err");
+  }
+}
+
+// ── Meus serviços ────────────────────────
+async function carregarMeus() {
+  try {
+    const r = await fetch(`${API}/api/servicos`);
+    const all = await r.json();
+    const meus = all.filter(s => s.prestador === usuario.nome);
+    const container = document.getElementById("meusCards");
+    container.innerHTML = "";
+    if (!meus.length) {
+      container.innerHTML = `<p style="color:var(--t2);padding:20px 0">Você ainda não publicou serviços.</p>`;
+      return;
+    }
+    meus.forEach(s => {
+      const div = document.createElement("div");
+      div.className = "service-card";
+      const bannerHtml = s.foto1
+        ? `<div class="service-banner" style="height:100px"><img src="data:image/jpeg;base64,${s.foto1}"></div>`
+        : "";
+      div.innerHTML = `
+        ${bannerHtml}
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-info">
+              <div class="service-title">${s.titulo}</div>
+              <div class="service-meta">🏷️ ${s.categoria}</div>
+            </div>
+            <div class="service-right">
+              <div class="service-price">Kz ${s.preco}</div>
+            </div>
+          </div>
+          <div class="service-footer" style="margin-top:10px">
+            <button class="btn btn-red btn-sm" onclick="apagarServico(${s.id}, this)">🗑️ Apagar</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  } catch {
+    toast("Erro ao carregar serviços", "err");
+  }
+}
+
+async function apagarServico(id, btn) {
+  if (!confirm("Apagar este serviço?")) return;
+  // (endpoint delete pode ser adicionado ao backend)
+  toast("Funcionalidade de exclusão via web em breve!", "err");
+}
+
+// ── Modal Avaliar ────────────────────────
+function abrirModal(id) {
+  servicoAvaliar = id;
+  document.getElementById("notaSlider").value = 5;
+  atualizarEstrelas(5);
+  document.getElementById("comentInput").value = "";
+  document.getElementById("avalModal").classList.add("open");
+}
+
+function fecharModal() {
+  document.getElementById("avalModal").classList.remove("open");
+}
+
+function atualizarEstrelas(val) {
+  const n = parseInt(val);
+  document.getElementById("starDisplay").textContent = "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+async function enviarAvaliacao() {
+  const nota = parseInt(document.getElementById("notaSlider").value);
+  const comentario = document.getElementById("comentInput").value;
+  try {
+    const r = await fetch(`${API}/api/avaliar`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({servico_id: servicoAvaliar, cliente_id: usuario.id, nota, comentario})
+    });
+    const d = await r.json();
+    toast(d.msg, d.ok ? "ok" : "err");
+    fecharModal();
+  } catch {
+    toast("Erro ao enviar avaliação", "err");
+  }
+}
+
+// ── Init ─────────────────────────────────
+carregarStats();
+document.getElementById("buscaInput")?.addEventListener("keydown", e => {
+  if (e.key === "Enter") executarBusca();
+});
+</script>
+</body>
+</html>
+
+Não há conexão. Conectando em 2s…
+Tentar agora
